@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 250px;
+            margin: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product-card h5 {
+            padding: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .product-card p {
+            padding: 0 10px;
+            color: #555;
+        }
+
+        .btn-add-to-cart {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 0 0 8px 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-add-to-cart:hover {
+            background-color: #218838;
+        }
+
+        .cart-container {
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .cart-container h2 {
+            text-align: center;
+        }
+
+        .cart-items {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .cart-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-items li span {
+            font-size: 1.1rem;
+        }
+
+        .btn-proceed-checkout {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .btn-proceed-checkout:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center my-4">Add Items to Your Cart</h1>
+
+        <!-- Product List -->
+        <div class="product-container">
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250" alt="Product 1">
+                <h5>Product 1</h5>
+                <p>Price: $20.00</p>
+                <button class="btn-add-to-cart" onclick="addToCart('Product 1', 20.00)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250" alt="Product 2">
+                <h5>Product 2</h5>
+                <p>Price: $30.00</p>
+                <button class="btn-add-to-cart" onclick="addToCart('Product 2', 30.00)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/250" alt="Product 3">
+                <h5>Product 3</h5>
+                <p>Price: $15.00</p>
+                <button class="btn-add-to-cart" onclick="addToCart('Product 3', 15.00)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="cart-container">
+            <h2>Your Cart</h2>
+            <ul class="cart-items" id="cart-items-list">
+                <!-- Cart items will be displayed here -->
+            </ul>
+            <button class="btn-proceed-checkout" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        const cart = [];
+
+        // Function to add products to the cart
+        function addToCart(productName, productPrice) {
+            const product = { name: productName, price: productPrice };
+            cart.push(product);
+            updateCartUI();
+        }
+
+        // Function to update the cart UI
+        function updateCartUI() {
+            const cartItemsList = document.getElementById('cart-items-list');
+            cartItemsList.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${item.name} - $${item.price.toFixed(2)}</span>
+                    <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">Remove</button>
+                `;
+                cartItemsList.appendChild(li);
+            });
+        }
+
+        // Function to remove items from the cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Function to proceed to checkout (just a placeholder for now)
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items to proceed.');
+                return;
+            }
+
+            let totalAmount = cart.reduce((total, item) => total + item.price, 0);
+            alert(`Proceeding to checkout. Total Amount: $${totalAmount.toFixed(2)}`);
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
